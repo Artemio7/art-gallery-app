@@ -14,143 +14,34 @@ import {
   LineChart,
   Line,
 } from 'recharts';
-
-// Importaciones directas de MUI
 import Box from '@mui/material/Box';
-import Card from '@mui/material/Card';
-import CardContent from '@mui/material/CardContent';
+import Assignment from '@mui/icons-material/Assignment';
+import CheckCircle from '@mui/icons-material/CheckCircle';
 import Container from '@mui/material/Container';
+import Divider from '@mui/material/Divider';
+import Flag from '@mui/icons-material/Flag';
 import Grid from '@mui/material/Grid';
 import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
-import Typography from '@mui/material/Typography';
-import Divider from '@mui/material/Divider';
-import Avatar from '@mui/material/Avatar';
-
-// Iconos
-import Assignment from '@mui/icons-material/Assignment';
-import CheckCircle from '@mui/icons-material/CheckCircle';
-import Warning from '@mui/icons-material/Warning';
-import Flag from '@mui/icons-material/Flag';
 import TrendingUp from '@mui/icons-material/TrendingUp';
+import Typography from '@mui/material/Typography';
+import Warning from '@mui/icons-material/Warning';
 
-// --- TIPOS (Mismos del ejemplo anterior) ---
-export interface Milestone {
-  title: string;
-  description?: string;
-  date: number;
-}
+import { StatCard } from '../components/StatCard';
+import { useProjects } from '../../projects/hooks/useProjects';
 
-export interface Project {
-  id: string;
-  title: string;
-  description?: string;
-  startDate: string;
-  endDate: string;
-  acceptanceCriteria: string[];
-  milestones: Milestone[];
-  imagesUrls: string[];
-}
-
-// --- MOCK DATA ---
-const mockProjects: Project[] = [
-  {
-    id: '1',
-    title: 'Festival',
-    description: 'Descripción válida.',
-    startDate: '2023-10-01',
-    endDate: '2023-12-01',
-    acceptanceCriteria: [],
-    milestones: [
-      { title: 'M1', date: 1698796800000 },
-      { title: 'M2', date: 1701388800000 },
-    ],
-    imagesUrls: ['url1', 'url2'], // Saludable
-  },
-  {
-    id: '2',
-    title: 'Feria de artistas',
-    description: '', // Sin descripción -> Crítico
-    startDate: '2023-11-01',
-    endDate: '2024-01-20',
-    acceptanceCriteria: [],
-    milestones: [{ title: 'M1', date: 1704067200000 }],
-    imagesUrls: ['url1'], // < 2 imagenes -> Crítico
-  },
-  {
-    id: '3',
-    title: 'Vista de los monumentos',
-    description: 'Monumentos visibles',
-    startDate: '2024-01-01',
-    endDate: '2024-03-01',
-    acceptanceCriteria: [],
-    milestones: [
-      { title: 'Alpha', date: 1706745600000 },
-      { title: 'Beta', date: 1707955200000 },
-      { title: 'Release', date: 1709251200000 },
-    ],
-    imagesUrls: ['url1', 'url2', 'url3'], // Saludable
-  },
-  {
-    id: '4',
-    title: 'Feria de pintura',
-    description: 'Feria para disfrutar de la pintura',
-    startDate: '2023-09-01',
-    endDate: '2023-09-30',
-    acceptanceCriteria: [],
-    milestones: [],
-    imagesUrls: [], // 0 imagenes -> Crítico
-  },
-];
-
-// --- COLORES PARA GRÁFICAS ---
-const COLORS = ['#2e7d32', '#d32f2f']; // Verde (Saludable), Rojo (Crítico)
-
-// --- COMPONENTES AUXILIARES ---
-
-interface StatCardProps {
-  title: string;
-  value: number | string;
-  icon: React.ReactNode;
-  color: string;
-  bgColor: string;
-}
-
-const StatCard = ({ title, value, icon, color, bgColor }: StatCardProps) => (
-  <Card sx={{ height: '100%', boxShadow: 3 }}>
-    <CardContent>
-      <Stack direction="row" alignItems="center" spacing={2}>
-        <Avatar sx={{ bgcolor: bgColor, color: color, width: 56, height: 56 }}>
-          {icon}
-        </Avatar>
-        <Box>
-          <Typography
-            color="text.secondary"
-            variant="subtitle2"
-            textTransform="uppercase"
-          >
-            {title}
-          </Typography>
-          <Typography variant="h4" fontWeight="bold">
-            {value}
-          </Typography>
-        </Box>
-      </Stack>
-    </CardContent>
-  </Card>
-);
-
-// --- VISTA PRINCIPAL DEL DASHBOARD ---
+const COLORS = ['#2e7d32', '#d32f2f'];
 
 export const DashboardView = () => {
-  // 1. Procesamiento de Datos (Memoized para rendimiento)
+  const { data: projects = [] } = useProjects();
+
   const kpiData = useMemo(() => {
     let healthyCount = 0;
     let criticalCount = 0;
     let totalMilestones = 0;
-    let milestonesPerMonth: Record<string, number> = {};
+    const milestonesPerMonth: Record<string, number> = {};
 
-    mockProjects.forEach((p) => {
+    projects.forEach((p) => {
       // Reglas de negocio
       const hasTitle = !!p.title;
       const hasDescription = !!p.description && p.description.trim().length > 0;
@@ -179,7 +70,7 @@ export const DashboardView = () => {
       { name: 'Críticos', value: criticalCount },
     ];
 
-    const projectCompositionData = mockProjects.map((p) => ({
+    const projectCompositionData = projects.map((p) => ({
       name: p.title.substring(0, 10) + '...', // Truncar nombre largo
       hitos: p.milestones.length,
       criterios: p.acceptanceCriteria.length,
@@ -191,7 +82,7 @@ export const DashboardView = () => {
       .map(([date, count]) => ({ date, hitos: count }));
 
     return {
-      totalProjects: mockProjects.length,
+      totalProjects: projects.length,
       healthyCount,
       criticalCount,
       totalMilestones,
@@ -199,7 +90,7 @@ export const DashboardView = () => {
       projectCompositionData,
       milestoneTrendData,
     };
-  }, []);
+  }, [projects]);
 
   return (
     <Container maxWidth="xl" sx={{ py: 4 }}>
