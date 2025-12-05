@@ -30,23 +30,7 @@ import PictureAsPdf from '@mui/icons-material/PictureAsPdf';
 import CalendarToday from '@mui/icons-material/CalendarToday';
 import { useProjects } from '../../projects/hooks/useProjects';
 
-// --- TIPOS (Pegados aquí según requerimiento) ---
-export interface Milestone {
-  title: string;
-  description?: string;
-  date: number;
-}
-
-export interface Project {
-  id: string;
-  title: string;
-  description?: string;
-  startDate: string;
-  endDate: string;
-  acceptanceCriteria: string[];
-  milestones: Milestone[];
-  imagesUrls: string[];
-}
+import type { Project } from '../../projects/types/project';
 
 export const ReportView = () => {
   const componentRef = useRef<HTMLDivElement>(null);
