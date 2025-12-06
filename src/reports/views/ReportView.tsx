@@ -23,7 +23,6 @@ import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import Typography from '@mui/material/Typography';
 
-// Iconos
 import CheckCircleOutline from '@mui/icons-material/CheckCircleOutline';
 import ErrorOutline from '@mui/icons-material/ErrorOutline';
 import PictureAsPdf from '@mui/icons-material/PictureAsPdf';
@@ -109,15 +108,13 @@ export const ReportView = () => {
                     alignItems="center"
                     sx={{ mb: 2 }}
                   >
-                    <Grid item xs={12} md={8}>
+                    <Grid size={{ xs: 12, md: 8 }}>
                       <Typography variant="h4" color="primary">
                         {project.title || 'Sin Título'}
                       </Typography>
                     </Grid>
                     <Grid
-                      item
-                      xs={12}
-                      md={4}
+                      size={{ xs: 12, md: 8 }}
                       sx={{
                         display: 'flex',
                         justifyContent: { xs: 'flex-start', md: 'flex-end' },
@@ -172,7 +169,7 @@ export const ReportView = () => {
 
                   <Grid container spacing={4}>
                     {/* Criterios de Aceptación */}
-                    <Grid item xs={12} md={6}>
+                    <Grid size={{ xs: 12, md: 6 }}>
                       <Paper variant="outlined" sx={{ p: 2, height: '100%' }}>
                         <Typography
                           variant="h6"
@@ -199,8 +196,7 @@ export const ReportView = () => {
                       </Paper>
                     </Grid>
 
-                    {/* Hitos (Milestones) */}
-                    <Grid item xs={12} md={6}>
+                    <Grid size={{ xs: 12, md: 6 }}>
                       <Paper variant="outlined" sx={{ p: 2, height: '100%' }}>
                         <Typography
                           variant="h6"
@@ -261,7 +257,7 @@ export const ReportView = () => {
                     {project.imagesUrls.length > 0 ? (
                       <Grid container spacing={2}>
                         {project.imagesUrls.map((url, idx) => (
-                          <Grid item xs={6} sm={4} md={3} key={idx}>
+                          <Grid key={idx} size={{ xs: 6, sm: 4, md: 3 }}>
                             <Box
                               component="img"
                               src={url}
