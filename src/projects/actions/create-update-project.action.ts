@@ -2,6 +2,7 @@ import { collection, doc, setDoc, updateDoc } from 'firebase/firestore';
 import { FirebaseDB } from '../../firebase/config';
 import type { Project } from '../types/project';
 import { fileUpload } from '../../helpers';
+import projectMapper from '../mappers/project.mapper';
 
 export const createUpdateProjectAction = async (
   uid: string,
@@ -17,11 +18,11 @@ export const createUpdateProjectAction = async (
     imagesUrls.push(...newUrls);
   }
 
-  const projectToSend = {
+  const projectToSend = projectMapper.localProjectToFirebaseProject({
     ...rest,
     id,
     imagesUrls,
-  };
+  });
 
   if (isCreating) {
     const newDoc = doc(collection(FirebaseDB, `${uid}/gallery/projects`));

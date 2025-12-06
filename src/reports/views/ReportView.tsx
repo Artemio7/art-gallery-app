@@ -42,7 +42,6 @@ export const ReportView = () => {
     documentTitle: 'Reporte_De_Proyectos',
   });
 
-  // Lógica de Salud del Proyecto
   const getProjectHealth = (project: Project): 'Saludable' | 'Crítico' => {
     const hasTitle = !!project.title;
     const hasDescription =
@@ -54,7 +53,6 @@ export const ReportView = () => {
       return 'Saludable';
     }
 
-    // Por defecto cae en critico si falla alguna de las anteriores
     return 'Crítico';
   };
 
@@ -155,7 +153,7 @@ export const ReportView = () => {
                   <Typography variant="h6" gutterBottom>
                     Descripción
                   </Typography>
-                  <Typography variant="body1" paragraph sx={{ mb: 3 }}>
+                  <Typography variant="body1" component="p" sx={{ mb: 3 }}>
                     {project.description || (
                       <Typography
                         component="span"
